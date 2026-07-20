@@ -1,0 +1,19 @@
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="foot-logo"><%= settings.shop_name %></div>
+      <p><%= settings.shop_address %></p>
+      <p><%= settings.shop_hours %></p>
+    </div>
+    <div>
+      <p>📞 <a href="tel:<%= settings.shop_phone %>"><%= settings.shop_phone %></a></p>
+      <% if (settings.shop_telegram) { %><p><a href="<%= settings.shop_telegram %>">Telegram</a></p><% } %>
+      <% if (settings.shop_instagram) { %><p><a href="<%= settings.shop_instagram %>">Instagram</a></p><% } %>
+    </div>
+  </div>
+  <div class="foot-bottom">© <%= new Date().getFullYear() %> <%= settings.shop_name %></div>
+</footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

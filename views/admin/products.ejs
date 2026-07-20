@@ -1,0 +1,33 @@
+<%- include('_head') %>
+<div class="admin-head">
+  <h1>Mahsulotlar</h1>
+  <a href="/admin/products/new" class="btn">+ Yangi</a>
+</div>
+
+<% if (!products.length) { %>
+  <p class="empty">Hozircha mahsulot yo'q. "+ Yangi" tugmasi orqali qo'shing.</p>
+<% } else { %>
+<table class="admin-table">
+  <thead>
+    <tr><th>Rasm</th><th>Nomi</th><th>Kategoriya</th><th>Narx</th><th>Holat</th><th></th></tr>
+  </thead>
+  <tbody>
+    <% products.forEach(p => { %>
+    <tr>
+      <td class="t-img"><% if (p.rasm) { %><img src="/uploads/<%= p.rasm %>" /><% } else { %><span class="no-img-sm">💍</span><% } %></td>
+      <td><%= p.nom_uz %><% if (p.featured) { %> <span class="tag">★</span><% } %></td>
+      <td><%= p.kat_nom || '—' %></td>
+      <td><% if (p.narx_korinishi === 'aniq' && p.narx) { %><%= Number(p.narx).toLocaleString('ru-RU') %> so'm<% } else { %><span class="muted">so'rang</span><% } %></td>
+      <td><%= p.mavjud ? '✅' : '⛔' %></td>
+      <td class="t-actions">
+        <a href="/admin/products/<%= p.id %>/edit" class="mini">✏️</a>
+        <form method="post" action="/admin/products/<%= p.id %>/delete" onsubmit="return confirm('O\'chirilsinmi?')">
+          <button class="mini del" type="submit">🗑️</button>
+        </form>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } %>
+<%- include('_foot') %>

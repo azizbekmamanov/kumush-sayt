@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<div class="text-page">
+  <h1><%= t("Aloqa","Контакты") %></h1>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p>📞 <a href="tel:<%= settings.shop_phone %>"><%= settings.shop_phone %></a></p>
+      <p>📍 <%= settings.shop_address %></p>
+      <p>🕐 <%= settings.shop_hours %></p>
+      <% if (settings.shop_telegram) { %><p>✈️ <a href="<%= settings.shop_telegram %>">Telegram</a></p><% } %>
+      <% if (settings.shop_instagram) { %><p>📷 <a href="<%= settings.shop_instagram %>">Instagram</a></p><% } %>
+    </div>
+    <div class="contact-form">
+      <h3><%= t("Bizga yozing","Напишите нам") %></h3>
+      <form method="post" action="/sorov" class="inquiry-form">
+        <input type="text" name="ism" placeholder="<%= t('Ismingiz','Ваше имя') %>" required />
+        <input type="tel" name="telefon" placeholder="<%= t('Telefon raqamingiz','Ваш телефон') %>" required />
+        <textarea name="xabar" placeholder="<%= t('Xabaringiz','Ваше сообщение') %>"></textarea>
+        <button class="btn" type="submit"><%= t("Yuborish","Отправить") %></button>
+      </form>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

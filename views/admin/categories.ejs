@@ -1,0 +1,37 @@
+<%- include('_head') %>
+<div class="admin-head"><h1>Kategoriyalar</h1></div>
+
+<div class="two-col">
+  <div>
+    <table class="admin-table">
+      <thead><tr><th>Nomi (UZ)</th><th>Nomi (RU)</th><th>Slug</th><th></th></tr></thead>
+      <tbody>
+        <% categories.forEach(c => { %>
+        <tr>
+          <td><%= c.nom_uz %></td>
+          <td><%= c.nom_ru %></td>
+          <td><code><%= c.slug %></code></td>
+          <td class="t-actions">
+            <form method="post" action="/admin/categories/<%= c.id %>/delete" onsubmit="return confirm('O\'chirilsinmi?')">
+              <button class="mini del" type="submit">🗑️</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <div class="panel">
+      <h3>Yangi kategoriya</h3>
+      <form method="post" action="/admin/categories/save" class="admin-form tight">
+        <div class="fld"><label>Nomi (UZ)</label><input type="text" name="nom_uz" required /></div>
+        <div class="fld"><label>Nomi (RU)</label><input type="text" name="nom_ru" /></div>
+        <div class="fld"><label>Slug (lotincha, masalan: uzuk)</label><input type="text" name="slug" required /></div>
+        <div class="fld"><label>Tartib</label><input type="number" name="tartib" value="0" /></div>
+        <button class="btn" type="submit">Qo'shish</button>
+      </form>
+    </div>
+  </div>
+</div>
+<%- include('_foot') %>

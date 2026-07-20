@@ -1,0 +1,43 @@
+<%- include('_head') %>
+<div class="admin-head"><h1>Bosh sahifa slayderi</h1></div>
+
+<p class="muted" style="margin-bottom:20px">Bu yerda belgilangan mahsulotlar bosh sahifa tepasidagi katta slayd-shouda aylanib turadi.</p>
+
+<div class="panel" style="margin-bottom:26px">
+  <h3>⭐ Hozirgi slaydlar (<%= hero.length %>)</h3>
+  <% if (!hero.length) { %>
+    <p class="muted">Hozircha slayd yo'q. Pastdan mahsulot qo'shing.</p>
+  <% } else { %>
+    <div class="slider-grid">
+      <% hero.forEach(p => { %>
+        <div class="slide-card is-on">
+          <% if (p.rasm) { %><img src="/uploads/<%= p.rasm %>" /><% } else { %><span class="no-img-sm">💍</span><% } %>
+          <div class="slide-name"><%= p.nom_uz %></div>
+          <form method="post" action="/admin/slider/<%= p.id %>/toggle">
+            <button class="btn-sm remove" type="submit">− Olib tashlash</button>
+          </form>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+
+<div class="panel">
+  <h3>➕ Slaydga qo'shish mumkin</h3>
+  <% if (!boshqa.length) { %>
+    <p class="muted">Barcha rasmli mahsulotlar slayderda. (Rasmi bo'lmagan mahsulot slayderga qo'shilmaydi.)</p>
+  <% } else { %>
+    <div class="slider-grid">
+      <% boshqa.forEach(p => { %>
+        <div class="slide-card">
+          <% if (p.rasm) { %><img src="/uploads/<%= p.rasm %>" /><% } else { %><span class="no-img-sm">💍</span><% } %>
+          <div class="slide-name"><%= p.nom_uz %></div>
+          <form method="post" action="/admin/slider/<%= p.id %>/toggle">
+            <button class="btn-sm add" type="submit">+ Qo'shish</button>
+          </form>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+</div>
+<%- include('_foot') %>

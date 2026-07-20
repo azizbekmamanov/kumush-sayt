@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — <%= settings.shop_name %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="admin-body">
+<div class="admin-wrap">
+  <aside class="sidebar">
+    <div class="side-logo">⚙️ Admin</div>
+    <nav>
+      <a href="/admin" class="<%= currentPath === '/admin' ? 'on' : '' %>">📊 Boshqaruv</a>
+      <a href="/admin/products" class="<%= currentPath.startsWith('/admin/products') ? 'on' : '' %>">💍 Mahsulotlar</a>
+      <a href="/admin/slider" class="<%= currentPath.startsWith('/admin/slider') ? 'on' : '' %>">🖼️ Slayder</a>
+      <a href="/admin/categories" class="<%= currentPath.startsWith('/admin/categories') ? 'on' : '' %>">🏷️ Kategoriyalar</a>
+      <a href="/admin/inquiries" class="<%= currentPath.startsWith('/admin/inquiries') ? 'on' : '' %>">📨 So'rovlar</a>
+      <a href="/admin/settings" class="<%= currentPath.startsWith('/admin/settings') ? 'on' : '' %>">🔧 Sozlamalar</a>
+    </nav>
+    <div class="side-bottom">
+      <a href="/" target="_blank">🌐 Saytni ochish</a>
+      <a href="/admin/logout" class="logout">🚪 Chiqish</a>
+    </div>
+  </aside>
+  <div class="admin-main">

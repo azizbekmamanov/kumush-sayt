@@ -1,0 +1,26 @@
+<%- include('_head') %>
+<div class="admin-head"><h1>Boshqaruv paneli</h1></div>
+
+<div class="stat-grid">
+  <a href="/admin/products" class="stat-card">
+    <div class="stat-num"><%= stats.products %></div>
+    <div class="stat-label">💍 Mahsulotlar</div>
+  </a>
+  <a href="/admin/categories" class="stat-card">
+    <div class="stat-num"><%= stats.categories %></div>
+    <div class="stat-label">🏷️ Kategoriyalar</div>
+  </a>
+  <a href="/admin/inquiries" class="stat-card">
+    <div class="stat-num"><%= stats.inquiries %></div>
+    <div class="stat-label">📨 So'rovlar</div>
+  </a>
+  <a href="/admin/inquiries" class="stat-card <%= stats.yangi ? 'hot' : '' %>">
+    <div class="stat-num"><%= stats.yangi %></div>
+    <div class="stat-label">🔔 Yangi so'rov</div>
+  </a>
+</div>
+
+<div class="quick">
+  <a href="/admin/products/new" class="btn">+ Yangi mahsulot qo'shish</a>
+</div>
+<%- include('_foot') %>

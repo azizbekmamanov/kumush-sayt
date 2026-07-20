@@ -1,0 +1,28 @@
+<%- include('_head') %>
+<div class="admin-head"><h1>Sozlamalar</h1></div>
+<% if (ok) { %><div class="ok-msg">✅ Saqlandi</div><% } %>
+
+<div class="two-col">
+  <div class="panel">
+    <h3>Do'kon ma'lumotlari</h3>
+    <form method="post" action="/admin/settings" class="admin-form tight">
+      <div class="fld"><label>Do'kon nomi</label><input type="text" name="shop_name" value="<%= s.shop_name || '' %>" /></div>
+      <div class="fld"><label>Telefon</label><input type="text" name="shop_phone" value="<%= s.shop_phone || '' %>" /></div>
+      <div class="fld"><label>Manzil</label><input type="text" name="shop_address" value="<%= s.shop_address || '' %>" /></div>
+      <div class="fld"><label>Ish vaqti</label><input type="text" name="shop_hours" value="<%= s.shop_hours || '' %>" /></div>
+      <div class="fld"><label>Telegram havola</label><input type="text" name="shop_telegram" value="<%= s.shop_telegram || '' %>" /></div>
+      <div class="fld"><label>Instagram havola</label><input type="text" name="shop_instagram" value="<%= s.shop_instagram || '' %>" /></div>
+      <div class="fld"><label>Kumush 1 gr narxi (ixtiyoriy, eslatma uchun)</label><input type="text" name="kumush_gramm" value="<%= s.kumush_gramm || '' %>" /></div>
+      <button class="btn" type="submit">💾 Saqlash</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h3>Parolni o'zgartirish</h3>
+    <form method="post" action="/admin/change-password" class="admin-form tight">
+      <div class="fld"><label>Eski parol</label><input type="password" name="eski" required /></div>
+      <div class="fld"><label>Yangi parol</label><input type="password" name="yangi" required /></div>
+      <button class="btn" type="submit">🔒 O'zgartirish</button>
+    </form>
+  </div>
+</div>
+<%- include('_foot') %>

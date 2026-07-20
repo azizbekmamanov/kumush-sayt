@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+
+<h1 class="page-title"><%= t("Katalog","Каталог") %></h1>
+
+<div class="catalog-layout">
+  <aside class="filters">
+    <form method="get" action="/katalog">
+      <div class="f-group">
+        <label><%= t("Kategoriya","Категория") %></label>
+        <select name="kat">
+          <option value=""><%= t("Barchasi","Все") %></option>
+          <% categories.forEach(c => { %>
+            <option value="<%= c.slug %>" <%= filter.kat === c.slug ? 'selected' : '' %>><%= t(c.nom_uz, c.nom_ru) %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="f-group">
+        <label><%= t("Narx (so'm)","Цена (сум)") %></label>
+        <div class="f-row">
+          <input type="number" name="narx_min" placeholder="min" value="<%= filter.narx_min || '' %>" />
+          <input type="number" name="narx_max" placeholder="max" value="<%= filter.narx_max || '' %>" />
+        </div>
+      </div>
+      <div class="f-group">
+        <label><%= t("Og'irlik (gr)","Вес (гр)") %></label>
+        <div class="f-row">
+          <input type="number" step="0.1" name="gr_min" placeholder="min" value="<%= filter.gr_min || '' %>" />
+          <input type="number" step="0.1" name="gr_max" placeholder="max" value="<%= filter.gr_max || '' %>" />
+        </div>
+      </div>
+      <button class="btn full" type="submit"><%= t("Filtrlash","Фильтр") %></button>
+      <a href="/katalog" class="reset"><%= t("Tozalash","Сбросить") %></a>
+    </form>
+  </aside>
+
+  <div class="catalog-main">
+    <% if (products.length) { %>
+      <div class="grid">
+        <% products.forEach(p => { %><%- include('partials/card', { p }) %><% }) %>
+      </div>
+    <% } else { %>
+      <p class="empty"><%= t("Bu shartlarga mos mahsulot topilmadi.","Товары не найдены.") %></p>
+    <% } %>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

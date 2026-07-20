@@ -1,0 +1,27 @@
+<%- include('_head') %>
+<div class="admin-head"><h1>So'rovlar</h1></div>
+
+<% if (!inquiries.length) { %>
+  <p class="empty">Hozircha so'rov yo'q.</p>
+<% } else { %>
+<table class="admin-table">
+  <thead><tr><th>Sana</th><th>Ism</th><th>Telefon</th><th>Mahsulot</th><th>Xabar</th><th></th></tr></thead>
+  <tbody>
+    <% inquiries.forEach(i => { %>
+    <tr>
+      <td class="muted"><%= i.sana %></td>
+      <td><%= i.ism %></td>
+      <td><a href="tel:<%= i.telefon %>"><%= i.telefon %></a></td>
+      <td><%= i.mahsulot || '—' %></td>
+      <td><%= i.xabar || '' %></td>
+      <td class="t-actions">
+        <form method="post" action="/admin/inquiries/<%= i.id %>/delete" onsubmit="return confirm('O\'chirilsinmi?')">
+          <button class="mini del" type="submit">🗑️</button>
+        </form>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } %>
+<%- include('_foot') %>

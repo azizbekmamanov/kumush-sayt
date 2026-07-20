@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Kirish</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="admin-login-body">
+  <form method="post" action="/admin/login" class="login-box">
+    <h1>Admin panel</h1>
+    <% if (xato) { %><div class="err"><%= xato %></div><% } %>
+    <input type="text" name="login" placeholder="Login" autofocus required />
+    <input type="password" name="parol" placeholder="Parol" required />
+    <button class="btn full" type="submit">Kirish</button>
+  </form>
+</body>
+</html>

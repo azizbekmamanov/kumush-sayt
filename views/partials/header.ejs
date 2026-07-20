@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= (typeof title !== 'undefined' && title) ? title + ' — ' + settings.shop_name : settings.shop_name %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo"><%= settings.shop_name %></a>
+    <nav class="main-nav">
+      <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>"><%= t('Bosh sahifa','Главная') %></a>
+      <a href="/katalog" class="<%= currentPath.startsWith('/katalog') ? 'active' : '' %>"><%= t('Katalog','Каталог') %></a>
+      <a href="/biz-haqimizda" class="<%= currentPath === '/biz-haqimizda' ? 'active' : '' %>"><%= t('Biz haqimizda','О нас') %></a>
+      <a href="/aloqa" class="<%= currentPath === '/aloqa' ? 'active' : '' %>"><%= t('Aloqa','Контакты') %></a>
+    </nav>
+    <div class="lang-switch">
+      <a href="?lang=uz" class="<%= lang === 'uz' ? 'on' : '' %>">UZ</a>
+      <a href="?lang=ru" class="<%= lang === 'ru' ? 'on' : '' %>">RU</a>
+    </div>
+  </div>
+</header>
+<main class="container page">

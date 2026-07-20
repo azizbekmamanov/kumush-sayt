@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+
+<div class="product-page">
+  <div class="gallery">
+    <% if (p.images && p.images.length) { %>
+      <div class="main-img"><img id="mainImg" src="/uploads/<%= p.images[0] %>" alt="<%= t(p.nom_uz,p.nom_ru) %>" /></div>
+      <% if (p.images.length > 1) { %>
+        <div class="thumbs">
+          <% p.images.forEach((im, i) => { %>
+            <img src="/uploads/<%= im %>" class="<%= i===0?'on':'' %>" onclick="document.getElementById('mainImg').src=this.src;document.querySelectorAll('.thumbs img').forEach(x=>x.classList.remove('on'));this.classList.add('on')" />
+          <% }) %>
+        </div>
+      <% } %>
+    <% } else { %>
+      <div class="main-img no-img">💍</div>
+    <% } %>
+  </div>
+
+  <div class="product-info">
+    <% if (category) { %><a href="/katalog?kat=<%= category.slug %>" class="crumb"><%= t(category.nom_uz, category.nom_ru) %></a><% } %>
+    <h1><%= t(p.nom_uz, p.nom_ru) %></h1>
+
+    <div class="specs">
+      <% if (p.ogirlik_gr) { %><div><span><%= t("Og'irligi","Вес") %>:</span> <%= p.ogirlik_gr %> gr</div><% } %>
+      <% if (p.proba) { %><div><span><%= t("Probasi","Проба") %>:</span> <%= p.proba %></div><% } %>
+      <div><span><%= t("Holati","Наличие") %>:</span> <%= p.mavjud ? t("Mavjud","В наличии") : t("Sotildi","Продано") %></div>
+    </div>
+
+    <div class="price-big">
+      <% if (p.narx_korinishi === 'aniq' && p.narx) { %>
+        <%= Number(p.narx).toLocaleString('ru-RU') %> <%= t("so'm","сум") %>
+      <% } else { %>
+        <span class="ask"><%= t("Narxni so'rang","Уточнить цену") %></span>
+      <% } %>
+    </div>
+
+    <% if (p.tavsif_uz || p.tavsif_ru) { %>
+      <p class="desc"><%= t(p.tavsif_uz, p.tavsif_ru) %></p>
+    <% } %>
+
+    <h3><%= t("So'rov qoldiring","Оставить заявку") %></h3>
+    <form method="post" action="/sorov" class="inquiry-form">
+      <input type="hidden" name="product_id" value="<%= p.id %>" />
+      <input type="text" name="ism" placeholder="<%= t('Ismingiz','Ваше имя') %>" required />
+      <input type="tel" name="telefon" placeholder="<%= t('Telefon raqamingiz','Ваш телефон') %>" required />
+      <textarea name="xabar" placeholder="<%= t('Qo’shimcha (ixtiyoriy)','Сообщение (необязательно)') %>"></textarea>
+      <button class="btn" type="submit"><%= t("Yuborish","Отправить") %></button>
+    </form>
+  </div>
+</div>
+
+<% if (oxshash.length) { %>
+<section class="block">
+  <h2><%= t("O'xshash buyumlar","Похожие товары") %></h2>
+  <div class="grid">
+    <% oxshash.forEach(p => { %><%- include('partials/card', { p }) %><% }) %>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>

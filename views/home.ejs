@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+
+<section class="hero-slider" id="heroSlider">
+  <div class="slides">
+    <% if (hero.length) { %>
+      <% hero.forEach((p, i) => { %>
+        <a href="/mahsulot/<%= p.id %>" class="slide <%= i === 0 ? 'on' : '' %>" style="background-image:url('/uploads/<%= p.images[0] %>')"></a>
+      <% }) %>
+    <% } else { %>
+      <div class="slide on no-hero"></div>
+    <% } %>
+  </div>
+  <div class="hero-overlay">
+    <div class="hero-text">
+      <h1><%= t("Nafislik va nafosat","Изящество и красота") %></h1>
+      <p><%= t("Kumushdan yasalgan noyob zargarlik buyumlari. Har bir buyum — did va nafosat.","Уникальные серебряные украшения. Каждое изделие — вкус и изящество.") %></p>
+      <a href="/katalog" class="btn"><%= t("Katalogni ko'rish","Смотреть каталог") %></a>
+    </div>
+  </div>
+  <% if (hero.length > 1) { %>
+    <div class="hero-dots">
+      <% hero.forEach((p, i) => { %><span class="dot <%= i === 0 ? 'on' : '' %>" data-i="<%= i %>"></span><% }) %>
+    </div>
+  <% } %>
+</section>
+
+<section class="cats">
+  <h2><%= t("Kategoriyalar","Категории") %></h2>
+  <div class="cat-grid">
+    <% categories.forEach(c => { %>
+      <a href="/katalog?kat=<%= c.slug %>" class="cat-chip"><%= t(c.nom_uz, c.nom_ru) %></a>
+    <% }) %>
+  </div>
+</section>
+
+<% if (featured.length) { %>
+<section class="block">
+  <h2><%= t("Tanlangan buyumlar","Избранное") %></h2>
+  <div class="grid">
+    <% featured.forEach(p => { %><%- include('partials/card', { p }) %><% }) %>
+  </div>
+</section>
+<% } %>
+
+<section class="block">
+  <div class="block-head">
+    <h2><%= t("Yangi kelganlar","Новинки") %></h2>
+    <a href="/katalog" class="more"><%= t("Barchasi","Все") %> →</a>
+  </div>
+  <% if (latest.length) { %>
+    <div class="grid">
+      <% latest.forEach(p => { %><%- include('partials/card', { p }) %><% }) %>
+    </div>
+  <% } else { %>
+    <p class="empty"><%= t("Hozircha mahsulot yo'q.","Пока нет товаров.") %></p>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

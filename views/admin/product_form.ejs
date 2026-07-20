@@ -1,0 +1,95 @@
+<%- include('_head') %>
+<div class="admin-head"><h1><%= p ? "Mahsulotni tahrirlash" : "Yangi mahsulot" %></h1></div>
+
+<form method="post" action="/admin/products/save" enctype="multipart/form-data" class="admin-form">
+  <% if (p) { %><input type="hidden" name="id" value="<%= p.id %>" /><% } %>
+
+  <div class="form-row">
+    <div class="fld">
+      <label>Nomi (o'zbekcha) *</label>
+      <input type="text" name="nom_uz" value="<%= p ? p.nom_uz : '' %>" required />
+    </div>
+    <div class="fld">
+      <label>Nomi (ruscha)</label>
+      <input type="text" name="nom_ru" value="<%= p ? p.nom_ru : '' %>" />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="fld">
+      <label>Kategoriya</label>
+      <select name="kategoriya_id">
+        <option value="">—</option>
+        <% categories.forEach(c => { %>
+          <option value="<%= c.id %>" <%= p && p.kategoriya_id === c.id ? 'selected' : '' %>><%= c.nom_uz %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="fld">
+      <label>Og'irligi (gr)</label>
+      <input type="number" step="0.01" name="ogirlik_gr" value="<%= p && p.ogirlik_gr != null ? p.ogirlik_gr : '' %>" />
+    </div>
+    <div class="fld">
+      <label>Proba</label>
+      <input type="text" name="proba" value="<%= p ? p.proba : '925' %>" />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="fld">
+      <label>Narx ko'rinishi</label>
+      <select name="narx_korinishi" id="narxKor" onchange="document.getElementById('narxFld').style.display=this.value==='aniq'?'block':'none'">
+        <option value="aniq" <%= !p || p.narx_korinishi === 'aniq' ? 'selected' : '' %>>Aniq narx</option>
+        <option value="sorang" <%= p && p.narx_korinishi === 'sorang' ? 'selected' : '' %>>Narxni so'rang</option>
+      </select>
+    </div>
+    <div class="fld" id="narxFld" style="display:<%= (!p || p.narx_korinishi === 'aniq') ? 'block' : 'none' %>">
+      <label>Narx (so'm)</label>
+      <input type="number" name="narx" value="<%= p && p.narx != null ? p.narx : '' %>" />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="fld full">
+      <label>Tavsif (o'zbekcha)</label>
+      <textarea name="tavsif_uz"><%= p ? p.tavsif_uz : '' %></textarea>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="fld full">
+      <label>Tavsif (ruscha)</label>
+      <textarea name="tavsif_ru"><%= p ? p.tavsif_ru : '' %></textarea>
+    </div>
+  </div>
+
+  <div class="form-row checks">
+    <label class="chk"><input type="checkbox" name="mavjud" <%= !p || p.mavjud ? 'checked' : '' %> /> Mavjud</label>
+    <label class="chk"><input type="checkbox" name="featured" <%= p && p.featured ? 'checked' : '' %> /> Tanlangan (★)</label>
+    <label class="chk"><input type="checkbox" name="hero" <%= p && p.hero ? 'checked' : '' %> /> Hero (bosh sahifa slaydi)</label>
+  </div>
+
+  <div class="fld full">
+    <label>Rasmlar qo'shish (bir nechta tanlash mumkin)</label>
+    <input type="file" name="rasmlar" accept="image/*" multiple />
+  </div>
+
+  <button class="btn" type="submit">💾 Saqlash</button>
+  <a href="/admin/products" class="reset">Bekor qilish</a>
+</form>
+
+<% if (p && images.length) { %>
+<div class="existing-imgs">
+  <h3>Mavjud rasmlar</h3>
+  <div class="img-strip">
+    <% images.forEach(im => { %>
+      <div class="ex-img">
+        <img src="/uploads/<%= im.fayl %>" />
+        <form method="post" action="/admin/images/<%= im.id %>/delete" onsubmit="return confirm('Rasm o\'chirilsinmi?')">
+          <button type="submit" class="del-img">×</button>
+        </form>
+      </div>
+    <% }) %>
+  </div>
+</div>
+<% } %>
+<%- include('_foot') %>
